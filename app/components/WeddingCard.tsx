@@ -71,6 +71,11 @@ export function WeddingCard() {
     }
   }, [page]);
 
+  // Scroll smoothly to the top whenever the page changes (great for mobile)
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [page]);
+
   // Keyboard navigation
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

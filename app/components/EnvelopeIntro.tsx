@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AlponaCorner, KalashCrest, LotusDivider, MandalaWatermark } from "./Ornaments";
 
 interface EnvelopeIntroProps {
+  onStartOpen?: () => void;
   onOpen: () => void;
 }
 
@@ -20,7 +21,7 @@ const BURST_PARTICLES = [
   { bx: "34px", by: "40px", size: 5 },
 ];
 
-export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
+export function EnvelopeIntro({ onStartOpen, onOpen }: EnvelopeIntroProps) {
   const [stage, setStage] = useState<Stage>("idle");
   const timersRef = useRef<number[]>([]);
 
@@ -32,6 +33,9 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
 
   const handleOpen = () => {
     if (stage !== "idle") return;
+
+    // Unlock soothing background music right inside the user's tap gesture
+    onStartOpen?.();
 
     // Stage 1: Wax seal releases & top flap hinges open smoothly in 3D
     setStage("unsealing");

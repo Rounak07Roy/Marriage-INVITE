@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+:root {
+  --crimson-deep: #430610;
+  --crimson: #6E0D1D;
+  --crimson-bright: #8E1629;
+  --ivory: #FBF5E9;
+  --ivory-warm: #F4E8D1;
+  --gold-light: #F3D999;
+  --gold: #C89B3C;
+  --gold-deep: #8C6218;
+  --ink: #2A1215;
+  --ink-muted: #5C3A3E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 50% 20%, #7a1022 0%, #4b0712 52%, #290308 100%);
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
+}
+
+/* Font utility classes */
+.font-script {
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+}
+
+.font-display {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-serif-body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Handmade royal silk-paper card surface */
+.royal-card-surface {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(243, 217, 153, 0.25), transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(200, 155, 60, 0.14), transparent 55%),
+    linear-gradient(160deg, #fdf9f0 0%, #f9efdc 50%, #f5e6cb 100%);
+  box-shadow:
+    0 30px 80px rgba(15, 2, 4, 0.65),
+    0 0 0 1px rgba(200, 155, 60, 0.55),
+    inset 0 0 60px rgba(200, 155, 60, 0.12);
+}
+
+/* Paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+/* Gold shimmer text */
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #8c6218 0%,
+    #c89b3c 25%,
+    #f6e1a4 48%,
+    #c89b3c 72%,
+    #8c6218 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSlide 5.5s linear infinite;
+}
+
+.crimson-gold-text {
+  background: linear-gradient(
+    120deg,
+    #5a0815 0%,
+    #8e1629 35%,
+    #b52a3f 50%,
+    #7a0e1e 75%,
+    #4d0611 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSlide 7s ease-in-out infinite;
+}
+
+@keyframes shimmerSlide {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Page turn / card entrance animations */
+@keyframes pageTurnInNext {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-14deg) translateX(46px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) translateX(0) scale(1);
+  }
+}
+
+@keyframes pageTurnInPrev {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(14deg) translateX(-46px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) translateX(0) scale(1);
+  }
+}
+
+.animate-page-next {
+  animation: pageTurnInNext 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: left center;
+}
+
+.animate-page-prev {
+  animation: pageTurnInPrev 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: right center;
+}
+
+/* Staggered reveal for elements inside a page */
+@keyframes revealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-1 {
+  opacity: 0;
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.reveal-2 {
+  opacity: 0;
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.reveal-3 {
+  opacity: 0;
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+}
+
+.reveal-4 {
+  opacity: 0;
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+
+.reveal-5 {
+  opacity: 0;
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
+}
+
+/* Floating petals & golden sparkles */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 45px), 112vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleSparkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes slowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sealPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(243, 217, 153, 0.55), 0 12px 28px rgba(0, 0, 0, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(243, 217, 153, 0), 0 16px 34px rgba(0, 0, 0, 0.55);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes cardEnterFromEnvelope {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--bx, 30px), var(--by, -30px)) scale(0.2);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnterFromEnvelope 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sparkle-burst {
+  animation: sparkleBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.perspective-envelope {
+  perspective: 1400px;
+}
+
+.animate-petal {
+  animation: floatPetal var(--duration, 14s) linear var(--delay, 0s) infinite;
+}
+
+.animate-sparkle {
+  animation: twinkleSparkle var(--duration, 3.6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+.animate-slow-spin {
+  animation: slowSpin 48s linear infinite;
+}
+
+.animate-seal-pulse {
+  animation: sealPulse 2.6s ease-in-out infinite;
+}
+
+/* Arch frame for royal Bengali jharokha photos */
+.royal-arch-frame {
+  border-radius: 999px 999px 18px 18px;
+}
+
+/* Subtle custom scrollbar for small viewports */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(67, 6, 16, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 155, 60, 0.55);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-sparkle,
+  .animate-gentle-float,
+  .animate-slow-spin,
+  .animate-seal-pulse,
+  .gold-shimmer-text,
+  .crimson-gold-text {
+    animation: none !important;
+  }
+}
